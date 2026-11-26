@@ -47,7 +47,7 @@ export function PortfolioCard({ entry }: { entry: PortfolioEntry }) {
         </ul>
         {live && (
           <span className={s.more}>
-            View case study
+            Explore the project
             <svg className={s.arrow} width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="M5 12h14m-6-6 6 6-6 6" />
             </svg>

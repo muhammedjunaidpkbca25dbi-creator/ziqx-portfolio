@@ -1,15 +1,35 @@
 'use client'
 
 import Image from 'next/image'
-import { useId, useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
 import type { Screen } from '../../types'
 import s from './ScreensViewer.module.css'
 
-/** Tabbed screen viewer: 200ms opacity crossfade, arrow-key navigation, one caption per screen. */
+const AUTO_ADVANCE_MS = 6000
+
+/** Tabbed screen viewer with a readable automatic advance and manual navigation. */
 export function ScreensViewer({ screens, label }: { screens: Screen[]; label: string }) {
   const uid = useId()
   const [i, setI] = useState(0)
+  const [autoplay, setAutoplay] = useState(true)
+  const [reducedMotion, setReducedMotion] = useState<boolean | null>(null)
   const tabs = useRef<(HTMLButtonElement | null)[]>([])
+
+  useEffect(() => {
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const update = () => setReducedMotion(preference.matches)
+    update()
+    preference.addEventListener('change', update)
+    return () => preference.removeEventListener('change', update)
+  }, [])
+
+  useEffect(() => {
+    if (!autoplay || reducedMotion !== false || screens.length < 2) return
+    const timer = window.setInterval(() => {
+      if (!document.hidden) setI((current) => (current + 1) % screens.length)
+    }, AUTO_ADVANCE_MS)
+    return () => window.clearInterval(timer)
+  }, [autoplay, reducedMotion, screens.length])
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     const n = screens.length
@@ -20,6 +40,7 @@ export function ScreensViewer({ screens, label }: { screens: Screen[]; label: st
     else if (e.key === 'End') next = n - 1
     else return
     e.preventDefault()
+    setAutoplay(false)
     setI(next)
     tabs.current[next]?.focus()
   }
@@ -40,7 +61,10 @@ export function ScreensViewer({ screens, label }: { screens: Screen[]; label: st
             aria-controls={`${uid}-panel-${sc.id}`}
             tabIndex={k === i ? 0 : -1}
             className={s.tab}
-            onClick={() => setI(k)}
+            onClick={() => {
+              setAutoplay(false)
+              setI(k)
+            }}
           >
             {sc.label}
           </button>

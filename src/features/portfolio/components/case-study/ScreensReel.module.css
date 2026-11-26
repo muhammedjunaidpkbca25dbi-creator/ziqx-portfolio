@@ -1,80 +1,86 @@
-.reel {
-  margin-inline: calc(50% - 50vw);
-  overflow: hidden;
-}
-
 .track {
-  position: relative; /* makes slide offsetLeft relative to the track */
+  --slide-height: clamp(150px, 34vw, 360px);
+  --slide-max-width: min(84vw, 800px);
+  position: relative;
   display: flex;
+  align-items: center;
   gap: 20px;
   overflow-x: auto;
-  scroll-snap-type: x mandatory;
   scrollbar-width: none;
-  padding: 24px max(16px, calc(50% - min(380px, 36vw)));
-  outline: none;
-  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+  padding-block: 16px 24px;
+  padding-inline:
+    max(0px, calc((100% - min(var(--slide-max-width), var(--slide-height) * var(--first-ratio))) / 2))
+    max(0px, calc((100% - min(var(--slide-max-width), var(--slide-height) * var(--last-ratio))) / 2));
 }
+
 .track::-webkit-scrollbar {
   display: none;
-}
-.track:focus-visible {
-  box-shadow: inset 0 0 0 2px var(--pf-accent, currentColor);
-  border-radius: 24px;
 }
 
 .slide {
   position: relative;
-  flex: 0 0 auto; /* width follows each screenshot's own ratio (set inline) */
-  height: clamp(150px, 34vw, 360px);
+  flex: 0 0 min(var(--slide-max-width), calc(var(--slide-height) * var(--ratio)));
+  aspect-ratio: var(--ratio);
   margin: 0;
-  border-radius: 20px;
-  overflow: hidden;
-  background: #0b0b0d;
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 12px 32px rgb(0 0 0 / 0.14);
   scroll-snap-align: center;
   cursor: pointer;
-  will-change: transform, opacity;
 }
+
+.frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--pf-surface);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 8px 24px rgb(0 0 0 / 0.12);
+}
+
+.slide[data-active='false'] .frame {
+  opacity: 0.58;
+}
+
 .slide[data-active='true'] {
   cursor: default;
 }
+
 .slide img {
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .caption {
   display: flex;
-  gap: 16px;
+  gap: 12px;
   align-items: baseline;
-  justify-content: center;
-  margin: 8px auto 0;
-  padding-inline: 16px;
-  max-width: 720px;
-  text-align: center;
+  max-width: 680px;
+  min-height: 3em;
+  margin: 14px auto 0;
   font-size: 0.95rem;
   line-height: 1.5;
-  opacity: 0.8;
+  color: var(--pf-body);
 }
+
 .count {
   font-variant-numeric: tabular-nums;
-  font-weight: 600;
+  font-weight: 700;
   white-space: nowrap;
 }
-.text {
-  animation: capIn 200ms ease-out;
-}
-@keyframes capIn {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
+
+@media (prefers-reduced-motion: no-preference) {
+  .slide[style*='--offset'] .frame {
+    --distance: max(var(--offset), calc(-1 * var(--offset)));
+    opacity: calc(1 - var(--distance) * 0.55);
+    transform: perspective(1100px) rotateY(calc(var(--offset) * -28deg)) scale(calc(1 - var(--distance) * 0.14));
+  }
+
+  .text {
+    animation: caption-in var(--pf-m200) var(--pf-ease-out);
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .text {
-    animation: none;
-  }
-  .slide {
-    will-change: auto;
+@keyframes caption-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
   }
 }

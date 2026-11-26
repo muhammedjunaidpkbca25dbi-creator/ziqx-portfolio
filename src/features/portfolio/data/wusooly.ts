@@ -4,14 +4,6 @@ import cover from '../assets/wusooly/cover.webp'
 import screenBilling from '../assets/wusooly/screen-billing.webp'
 import screenProducts from '../assets/wusooly/screen-products.webp'
 import screenCafe from '../assets/wusooly/screen-cafe.webp'
-import photoSell from '../assets/wusooly/photo-sell.webp'
-import photoOperate from '../assets/wusooly/photo-operate.webp'
-import photoInsight from '../assets/wusooly/photo-insight.webp'
-import photoReliability from '../assets/wusooly/photo-reliability.webp'
-import tileTakeaway from '../assets/wusooly/tile-takeaway.webp'
-import tileOrders from '../assets/wusooly/tile-orders.webp'
-import tileMenu from '../assets/wusooly/tile-menu.webp'
-import tileFaq from '../assets/wusooly/tile-faq.webp'
 import logoW from '../assets/wusooly/logo-w.webp'
 import s_orgList from '../assets/wusooly/screen-org-list.webp'
 import s_orgDetail from '../assets/wusooly/screen-org-detail.webp'
@@ -20,7 +12,7 @@ import s_basicInfo from '../assets/wusooly/screen-basic-info.webp'
 import s_contactScr from '../assets/wusooly/screen-contact.webp'
 import s_business from '../assets/wusooly/screen-business.webp'
 import s_eMenu from '../assets/wusooly/screen-e-menu.webp'
-import s_productsAdmin from '../assets/wusooly/screen-products.webp'
+import s_productsAdmin from '../assets/wusooly/screen-products-admin.webp'
 import s_tax from '../assets/wusooly/screen-tax.webp'
 import s_staff from '../assets/wusooly/screen-staff.webp'
 import s_addOns from '../assets/wusooly/screen-add-ons.webp'
@@ -72,9 +64,8 @@ export const wusooly: PortfolioEntry = {
 
     unifyLayout: 'device',
     deviceSpin: {
-      path: '/portfolio-spin/wusooly/f',
-      count: 120,
-      alt: 'Wusooly POS on a dual-screen counter terminal rotating through 360 degrees',
+      path: '/portfolio-video/wusooly-pos-rotation.mp4',
+      alt: 'Wusooly POS on a dual-screen counter terminal',
     },
 
     // The ten "What Ziqx Delivered" items, grouped into four chapters (grouping is a draft).
@@ -88,15 +79,6 @@ export const wusooly: PortfolioEntry = {
           'Online ordering',
           'Takeaway order management',
         ],
-        media: {
-          src: photoSell,
-          alt: 'A customer paying by card at a counter terminal',
-        },
-        tiles: [
-          { label: 'Digital menus', image: tileMenu },
-          { label: 'Online ordering', image: tileOrders },
-          { label: 'Takeaway orders', image: tileTakeaway },
-        ],
       },
       {
         id: 'operate',
@@ -105,19 +87,11 @@ export const wusooly: PortfolioEntry = {
           'Product and stock management',
           'Multi-device and multi-branch management',
         ],
-        media: {
-          src: photoOperate,
-          alt: 'A shop owner checking stock on a tablet in a retail aisle',
-        },
       },
       {
         id: 'insight',
         title: 'Insight',
         items: ['Web-based management dashboard', 'Sales and inventory reporting'],
-        media: {
-          src: photoInsight,
-          alt: 'A business owner working on a laptop at a table',
-        },
       },
       {
         id: 'reliability',
@@ -126,11 +100,6 @@ export const wusooly: PortfolioEntry = {
           'Offline-capable billing and synchronisation',
           'Application-based access',
         ],
-        media: {
-          src: photoReliability,
-          alt: 'Wusooly on a counter tablet beside a card reader',
-        },
-        widget: 'sync',
       },
     ],
 
@@ -209,7 +178,7 @@ export const wusooly: PortfolioEntry = {
       },
       {
         id: 'products-admin',
-        label: 'Products',
+        label: 'Branch catalogue',
         caption: 'Products: the branch catalogue, managed per terminal licence.',
         media: { src: s_productsAdmin, alt: 'Wusooly products page asking to add a terminal licence first' },
       },
@@ -267,7 +236,7 @@ export const wusooly: PortfolioEntry = {
         caption: 'Tables: floor layouts for dine-in table management.',
         media: { src: s_posTables, alt: 'Wusooly table management with a ground floor layout' },
       },
-    ],
+    ].filter((screen) => !['billing', 'counter', 'pos-billing', 'pos-order'].includes(screen.id)),
 
     // results: omitted on purpose. The brief has no figures, so the section stays hidden.
 
@@ -290,8 +259,6 @@ export const wusooly: PortfolioEntry = {
         a: 'Yes. Multi-device and multi-branch management is part of the platform.',
       },
     ],
-    faqTile: tileFaq,
-
     services: [
       'POS software development',
       'Web application development',

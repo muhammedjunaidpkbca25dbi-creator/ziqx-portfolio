@@ -2,7 +2,7 @@
 // Usage: npm run assets                 (all projects)
 //        npm run assets -- hermes-one   (one project)
 import sharp from 'sharp'
-import { mkdir, stat } from 'node:fs/promises'
+import { copyFile, mkdir, stat } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import path from 'node:path'
 
@@ -13,6 +13,7 @@ const projects = {
     { out: 'cover.webp',             in: 'cover-w.jpg',                 width: 1600, q: 82 },
     { out: 'screen-billing.webp',    in: 'billing-screenshot.jpg',      q: 86 },
     { out: 'screen-products.webp',   in: 'hero-banner.jpg',             crop: { left: 753, top: 496, width: 1237, height: 657 }, q: 86 },
+    { out: 'screen-products-admin.webp', in: 'screen-products-admin.webp', copy: true },
     { out: 'screen-cafe.webp',       in: 'mockup-cafe-tablet.webp',     q: 82 },
     { out: 'photo-sell.webp',        in: 'photo-card-tap.webp',         q: 82 },
     { out: 'photo-operate.webp',     in: 'photo-stock-tablet.webp',     width: 1200, q: 82 },
@@ -45,10 +46,15 @@ for (const [name, jobs] of Object.entries(projects)) {
       console.log(`skip ${name}/${j.out}: missing ${from}`)
       continue
     }
+    const dest = path.join(OUT, j.out)
+    if (j.copy) {
+      await copyFile(from, dest)
+      console.log(`${name}/${j.out}: copied optimized source`)
+      continue
+    }
     let img = sharp(from)
     if (j.crop) img = img.extract(j.crop)
     if (j.width) img = img.resize({ width: j.width, withoutEnlargement: true })
-    const dest = path.join(OUT, j.out)
     const info = await img.webp({ quality: j.q }).toFile(dest)
     console.log(`${name}/${j.out}`.padEnd(38), `${info.width}x${info.height}`.padEnd(11), `${Math.round((await stat(dest)).size / 1024)} KB`)
   }

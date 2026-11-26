@@ -48,14 +48,15 @@ No component changes are needed. The route `/portfolio/<slug>` and the card link
 
 ## Dropping it into the Console
 
-- **Copy** `src/features/portfolio/` and the two route files under `src/app/portfolio/`.
+- **Copy** `src/features/portfolio/`, the two route files under `src/app/portfolio/`, and `public/ziqx-logo.png` and `public/portfolio-spin/`.
 - **Tokens:** every colour, radius and duration is a CSS variable in the `.pf-root` block of `portfolio.css`. The values were read from Console screenshots; replace them with the Console's real tokens in that one block.
 - **Frame:** `TabFrame` draws the Console tab header (icon, title, count, close). If the Console already provides it, keep the `<div className="pf-root">` wrapper and delete the `<header>`.
 - **Font:** the feature reads `--pf-font` (Manrope first). Remove the `@fontsource-variable/manrope` import in `layout.tsx` if the Console already loads Manrope.
 - **Routes:** if the Console serves this elsewhere (for example `/console/portfolio`), change `basePath` in `config.ts`, and move the two route files to match.
+- **Contact and close:** the standalone app uses `ziqx.cc/contact` and `ziqx.cc`. Set `contactHref` and `closeHref` in `config.ts` if the host Console has its own destinations. Set `NEXT_PUBLIC_SITE_URL` to the deployment origin for social preview images.
 - **Scroll container:** the reading-progress line and chapter rail listen to window scroll. If the Console scrolls inside a container, give `ScrollProgress` that element.
 - **Tailwind:** the feature does not depend on it. CSS Modules coexist with Tailwind, so nothing needs porting.
 
 ## Motion and accessibility, in one paragraph
 
-Only `transform` and `opacity` animate, over 100/150/200/300 ms with ease-out. Content is visible without JavaScript, `prefers-reduced-motion` removes movement everywhere (the Unify moment shows its finished state and the sync pill shows "Synced"), hover effects apply only on hover-capable devices, tabs and the accordion are keyboard-operable with visible focus, all interactive targets are at least 44 px, and there is no horizontal overflow at 375 px or 1280 px (checked in a browser).
+The screenshot reels auto-advance in view with a 3D coverflow effect and support pause, previous/next controls, arrow keys, and touch scrolling. Under reduced motion they scroll manually without animation. The Wusooly spin has a static poster, loads animation frames as needed when visible, and supports drag and keyboard-operable rotation controls.

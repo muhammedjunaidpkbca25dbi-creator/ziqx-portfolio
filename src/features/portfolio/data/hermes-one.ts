@@ -18,8 +18,9 @@ export const hermesOne: PortfolioEntry = {
   industry: ['Artificial Intelligence', 'AI Agent Management'],
   capabilities: ['AI', 'Web', 'API & Integrations', 'UI/UX'],
   liveUrl: 'https://hermesone.org',
+  // Cool indigo suits the AI product's dark violet visual language.
+  accent: '#4f46e5',
   // year / status: not in the brief. Add when confirmed.
-  // accent: omitted, falls back to the Console amber.
   cover: {
     src: cover,
     alt: 'Hermes One logo on a dark gradient',

@@ -89,11 +89,6 @@
   gap: 8px;
 }
 
-.logo {
-  margin-right: 4px;
-  border-radius: 12px;
-}
-
 .chip {
   padding: 8px 14px;
   border-radius: 999px;
@@ -235,6 +230,24 @@
   .challengeText {
     margin-left: 25%;
   }
+
+  .challengeSplit {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .challengeSplit .head {
+    grid-column: span 3;
+    margin-bottom: 0;
+  }
+
+  .challengeBody {
+    grid-column: 4 / -1;
+  }
+
+  .challengeSplit .challengeText {
+    margin-left: 0;
+  }
 }
 
 /* ---------- delivered rows ---------- */
@@ -247,6 +260,26 @@
   display: grid;
   gap: 24px;
   align-items: center;
+}
+
+.textRow {
+  max-width: 72ch;
+}
+
+.rows:not(:has(> .row)) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 32px;
+}
+
+.rows:not(:has(> .row)) .textRow {
+  padding-top: 20px;
+  border-top: 1px solid var(--pf-line);
+}
+
+/* Text-only delivery cards reserve the same title area, even when one wraps. */
+.rows:not(:has(> .row)) .rowTitle {
+  min-height: 2.4em;
+  line-height: 1.2;
 }
 
 @media (min-width: 768px) {
@@ -387,18 +420,26 @@
   padding: 0 20px;
   border: 1px solid var(--pf-line);
   border-radius: 999px;
-  background: var(--pf-surface);
+  background: linear-gradient(115deg, var(--pf-surface) 45%, var(--pf-accent) 50%, var(--pf-accent) 100%);
+  background-position: 0 0;
+  background-size: 230% 100%;
   font-size: 15px;
   font-weight: 600;
   color: var(--pf-ink);
   transition:
-    transform var(--pf-m150) var(--pf-ease-out),
-    border-color var(--pf-m150) var(--pf-ease-out);
+    transform 500ms var(--pf-ease-out),
+    border-color 500ms var(--pf-ease-out),
+    background-position 650ms var(--pf-ease-out),
+    box-shadow 500ms var(--pf-ease-out),
+    color 500ms var(--pf-ease-out);
 }
 
 @media (hover: hover) {
   .service:hover {
-    border-color: var(--pf-ink);
+    border-color: var(--pf-accent);
+    background-position: 100% 0;
+    box-shadow: 0 10px 22px color-mix(in srgb, var(--pf-accent) 28%, transparent);
+    color: #fff;
   }
 }
 

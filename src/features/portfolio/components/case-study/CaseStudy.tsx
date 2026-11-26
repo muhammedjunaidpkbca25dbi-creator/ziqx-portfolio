@@ -12,20 +12,33 @@ import { ScreensReel } from './ScreensReel'
 import { Unify } from './Unify'
 import { Orbit } from './Orbit'
 import { DeviceSpin } from './DeviceSpin'
+import { Ship } from './Ship'
 import s from './CaseStudy.module.css'
 
 const pad = (n: number) => String(n).padStart(2, '0')
 
-function Chapter({ id, n, title, children }: { id: string; n: string; title: string; children: ReactNode }) {
+function Chapter({
+  id,
+  n,
+  title,
+  children,
+  split,
+}: {
+  id: string
+  n: string
+  title: string
+  children: ReactNode
+  split?: boolean
+}) {
   return (
-    <section id={id} className={s.chapter} aria-labelledby={`${id}-title`}>
+    <section id={id} className={`${s.chapter} ${split ? s.challengeSplit : ''}`} aria-labelledby={`${id}-title`}>
       <div className={s.head}>
         <span className={s.num}>{n}</span>
         <h2 id={`${id}-title`} className={s.h2}>
           {title}
         </h2>
       </div>
-      {children}
+      {split ? <div className={s.challengeBody}>{children}</div> : children}
     </section>
   )
 }
@@ -41,6 +54,7 @@ export function CaseStudyView({ entry }: { entry: PortfolioEntry }) {
   const cs = entry.caseStudy
   if (!cs) return null
   const UnifyView = cs.unifyLayout === 'orbit' ? Orbit : Unify
+  const hero = entry.hero ?? entry.cover
 
   const sections = [
     { id: 'challenge', title: 'The challenge' },
@@ -86,7 +100,6 @@ export function CaseStudyView({ entry }: { entry: PortfolioEntry }) {
 
           <div className={`${s.meta} ${s.rise}`} style={rise(160)}>
             <div className={s.chips}>
-              {entry.logo && <Image src={entry.logo} alt="" width={44} height={44} className={s.logo} />}
               {entry.industry.map((i) => (
                 <span key={i} className={s.chip}>
                   {i}
@@ -103,13 +116,20 @@ export function CaseStudyView({ entry }: { entry: PortfolioEntry }) {
             )}
           </div>
 
-          {entry.cover && (
-            <div className={s.cover} style={{ viewTransitionName: `pf-cover-${entry.slug}` } as CSSProperties}>
+          {hero && (
+            <div
+              className={s.cover}
+              style={{
+                viewTransitionName: `pf-cover-${entry.slug}`,
+                aspectRatio: entry.hero ? `${hero.src.width} / ${hero.src.height}` : undefined,
+              }}
+            >
               <Image
-                src={entry.cover.src}
-                alt={entry.cover.alt}
+                src={hero.src}
+                alt={hero.alt}
                 fill
-                priority
+                loading="eager"
+                fetchPriority="high"
                 sizes="(min-width: 1280px) 1184px, 100vw"
                 placeholder="blur"
               />
@@ -138,15 +158,16 @@ export function CaseStudyView({ entry }: { entry: PortfolioEntry }) {
         </section>
 
         {/* ---- chapters ---- */}
-        <Chapter id="challenge" n={n('challenge')} title="The challenge">
+        <Chapter id="challenge" n={n('challenge')} title="The challenge" split={cs.challengeLayout === 'split'}>
           <Reveal as="p" className={s.challengeText}>
             {cs.challenge}
           </Reveal>
-          {cs.unify &&
+          {cs.ship ? (
+            <Ship visual={cs.ship} />
+          ) : cs.unify &&
             (cs.unifyLayout === 'device' && cs.deviceSpin ? (
               <DeviceSpin
                 path={cs.deviceSpin.path}
-                count={cs.deviceSpin.count}
                 alt={cs.deviceSpin.alt}
                 caption={cs.unify.caption}
               />

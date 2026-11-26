@@ -13,26 +13,26 @@
   overflow: hidden;
 }
 
-.canvas {
-  display: block;
+.stage {
+  position: relative;
   width: 100%;
   max-width: 760px;
-  height: auto;
-  aspect-ratio: 480 / 276;
-  cursor: grab;
-  touch-action: pan-y; /* vertical scroll still works on touch */
-  user-select: none;
+  aspect-ratio: 16 / 9;
 }
-.canvas:active {
-  cursor: grabbing;
+
+.video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* The source video is decoded slightly below white in some browsers. */
+  filter: brightness(1.06);
 }
 
 .caption {
   margin: 12px 0 0;
   font-size: 0.95rem;
   line-height: 1.5;
-  opacity: 0.75;
+  color: var(--pf-body);
 }
-.hint {
-  opacity: 0.7;
-}
+

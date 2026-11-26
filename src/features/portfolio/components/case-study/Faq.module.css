@@ -102,3 +102,44 @@
     animation: none;
   }
 }
+
+.button {
+  position: relative;
+}
+.button > span,
+.button > svg {
+  position: relative; /* keep content above the tint */
+}
+.button::before {
+  content: '';
+  position: absolute;
+  inset: 4px -16px;
+  border-radius: 16px;
+  background: var(--pf-chip);
+  opacity: 0;
+}
+.chevron {
+  opacity: 0.55;
+}
+
+@media (hover: hover) {
+  .button::before,
+  .chevron {
+    transition: opacity var(--pf-m150) var(--pf-ease-out), transform var(--pf-m150) var(--pf-ease-out);
+  }
+  .button:hover::before {
+    opacity: 1;
+  }
+  .button:hover .chevron {
+    opacity: 1;
+  }
+  .button[aria-expanded='false']:hover .chevron {
+    transform: translateY(2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button::before {
+    transition: none;
+  }
+}

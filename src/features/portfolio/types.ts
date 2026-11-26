@@ -43,20 +43,36 @@ export interface Result {
   label: string
 }
 
+export interface ShipVisual {
+  kind: 'video'
+  path: string
+  /** Optional visible caption below the visual. */
+  caption?: string
+  ariaLabel: string
+  /** Align the visual with the overview content column on larger screens. */
+  inset?: boolean
+  /** Canvas color visible around a contained video. */
+  background?: string
+}
+
 export interface CaseStudy {
   /** Paragraphs; the first is set large */
   overview: string[]
   challenge: string
+  /** Place the challenge heading beside its content on larger screens. */
+  challengeLayout?: 'default' | 'split'
   /** Scroll-linked "separate tools -> one system" moment */
   unify?: { chips: string[]; caption: string; ariaLabel: string }
   /** 'orbit' = logo orbit variant of the unify moment (same data) */
-  /** 'device' = scroll-scrubbed product spin (needs deviceSpin) */
+  /** 'device' = interactive product spin (needs deviceSpin) */
   unifyLayout?: 'default' | 'orbit' | 'device'
-  /** Frame sequence in /public: `${path}001.webp` ... `${path}${count}.webp` */
-  deviceSpin?: { path: string; count: number; alt: string }
+  /** Looping product rotation video in /public. */
+  deviceSpin?: { path: string; alt: string }
+  /** Animated delivery visual. */
+  ship?: ShipVisual
   delivered: Cluster[]
   screens: Screen[]
-  /** 'reel' = coverflow gallery (no buttons); default is the tabbed viewer */
+  /** 'reel' = scrollable gallery; default is the tabbed viewer */
   screensLayout?: 'tabs' | 'reel'
   /** Leave empty until real figures exist: the section is not rendered */
   results?: Result[]
@@ -81,6 +97,8 @@ export interface PortfolioEntry {
   accent?: string
   logo?: StaticImageData
   cover?: Media
+  /** Optional wider detail image. The cover remains the grid and sharing image. */
+  hero?: Media
   /** Absent = listed on the grid as "Coming soon", no page yet */
   caseStudy?: CaseStudy
 }
